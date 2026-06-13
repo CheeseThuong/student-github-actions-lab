@@ -1,0 +1,23 @@
+{
+  "name": "student-github-actions-lab",
+  "version": "1.0.0",
+  "description": "A simple Node.js project for practicing GitHub Actions CI/CD",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "jest",
+    "build": "node build.js"
+  },
+  "keywords": [
+    "github-actions",
+    "ci",
+    "cd",
+    "nodejs",
+    "devops"
+  ],
+  "author": "Nguyen Tri Thuong",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

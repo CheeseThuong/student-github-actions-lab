@@ -1,0 +1,35 @@
+name: Deploy Demo
+
+on:
+  workflow_run:
+    workflows: ["Node.js CI"]
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Simulate deployment with repository secret
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          echo "Start deploy to production environment..."
+          echo "Deployment time: $(date)"
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "::warning::DEPLOY_TOKEN is not configured. Create this repository secret for the lab submission."
+          else
+            echo "DEPLOY_TOKEN is configured. The secret value is intentionally not printed."
+          fi
+          echo "Deployment completed successfully."
